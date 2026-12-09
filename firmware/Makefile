@@ -159,6 +159,7 @@ CPPSRC = $(ALLCPPSRC) \
           indication.cpp \
           sampling_thread.cpp \
           heater_thread.cpp \
+          oled.cpp \
           main.cpp
 
 ifeq ($(BOARD),f0_module)
