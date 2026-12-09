@@ -3,6 +3,7 @@
 #include "ch.h"
 #include "hal.h"
 
+#include "oled.h"
 #include "can.h"
 #include "status.h"
 #include "heater_control.h"
@@ -51,6 +52,7 @@ int main()
     startTunerStudioConnectivity();
 #endif
 
+    InitOLED();
     InitCan();
     InitUart();
     InitIndication();
