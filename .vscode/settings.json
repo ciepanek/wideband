@@ -1,3 +1,5 @@
 {
-    "cortex-debug.armToolchainPath": ""
+    "cortex-debug.armToolchainPath": "",
+    "git.ignoreLimitWarning": true,
+    "cmake.sourceDirectory": "/workspaces/wideband/test/googletest"
 }

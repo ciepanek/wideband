@@ -1,5 +1,3 @@
-#define LCD_i2C
-
 #include "ch.h"
 #include "hal.h"
 
@@ -38,6 +36,12 @@ int main()
     // Load configuration
     InitConfiguration();
 
+
+
+InitOLED();
+_show_oled(14.7);
+
+
     // Fire up all of our threads
 #if (__CORTEX_M == 0)
 	initAnalogOut();
@@ -52,9 +56,13 @@ int main()
     startTunerStudioConnectivity();
 #endif
 
-    InitOLED();
+
+
+
+
+
     InitCan();
-    InitUart();
+    //InitUart();
     InitIndication();
 
 #if (EGT_CHANNELS > 0)
@@ -103,9 +111,9 @@ int main()
         
         #endif
 
-        #ifdef LCD_i2C
+  
 
-        #endif
+   
     }
 }
 
