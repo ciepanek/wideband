@@ -37,11 +37,6 @@ int main()
     InitConfiguration();
 
 
-
-InitOLED();
-_show_oled(14.7);
-
-
     // Fire up all of our threads
 #if (__CORTEX_M == 0)
 	initAnalogOut();
@@ -56,10 +51,7 @@ _show_oled(14.7);
     startTunerStudioConnectivity();
 #endif
 
-
-
-
-
+InitOLED();
 
     InitCan();
     //InitUart();
@@ -112,8 +104,9 @@ _show_oled(14.7);
         #endif
 
   
+void oledClear();
+   _show_oled(14.7);
 
-   
     }
 }
 
