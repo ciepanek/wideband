@@ -1,5 +1,6 @@
 #include "ch.h"
 #include "hal.h"
+#include "oled_logo.h"
 
 
 #define OLED_ADDR 0x3C   // adres 7-bitowy, tak jak chce ChibiOS
@@ -24,11 +25,31 @@ static const uint8_t FONT[][5] = {
   {0x01,0x71,0x09,0x05,0x03}, // 7
   {0x36,0x49,0x49,0x49,0x36}, // 8
   {0x06,0x49,0x49,0x29,0x1E}, // 9
-  {0x08,0x08,0x08,0x08,0x08}, // -
-  {0x00,0x60,0x60,0x00,0x00}, // .
-  {0x00,0x36,0x36,0x00,0x00}, // :
-  {0x00,0x00,0x00,0x00,0x00}, // spacja
+  {0x08,0x08,0x08,0x08,0x08}, // - (10)
+  {0x00,0x60,0x60,0x00,0x00}, // . (11)
+  {0x00,0x36,0x36,0x00,0x00}, // : (12)
+  {0x00,0x00,0x00,0x00,0x00}, // spacja (13)
+  {0x7C,0x12,0x11,0x12,0x7C}, // A (14)
+  {0x7F,0x09,0x09,0x09,0x01}, // F (15)
+  {0x7F,0x09,0x19,0x29,0x46}, // R (16)
+  {0x7F,0x40,0x40,0x40,0x40}, // L (17)
+  {0x7F,0x02,0x0C,0x02,0x7F}, // M (18)
 };
+
+static int8_t glyph(char c) {
+  if (c >= '0' && c <= '9') return c - '0';
+  switch (c) {
+    case '-': return 10;
+    case '.': return 11;
+    case ':': return 12;
+    case 'A': return 14;
+    case 'F': return 15;
+    case 'R': return 16;
+    case 'L': return 17;
+    case 'M': return 18;
+    default:  return 13;
+  }
+}
 
 static void oledCmd(uint8_t c) {
   uint8_t tx[2] = { 0x00, c };
@@ -59,6 +80,21 @@ void oledClear() {
   }
 }
 
+static void oledDrawBitmap(uint8_t col, const uint8_t *bmp, uint8_t w) {
+  for (uint8_t p = 0; p < 8; p++) {
+    oledSetPos(col, p);
+    const uint8_t *row = bmp + p * w;
+    uint8_t left = w;
+    while (left) {
+      uint8_t n = left > 16 ? 16 : left;
+      oledData(row, n);
+      row += n;
+      left -= n;
+    }
+  }
+}
+
+
 void InitOLED() {
 
 palSetPadMode(GPIOA, 4, PAL_MODE_OUTPUT_PUSHPULL);
@@ -81,16 +117,13 @@ palSetPad(GPIOA, 4);
   for (uint8_t i = 0; i < sizeof(init); i++) oledCmd(init[i]);
 
 
+oledClear();
+oledDrawBitmap(LOGO_COL, LOGO, LOGO_W);
+chThdSleepMilliseconds(2000);
+oledClear();
 
 }
 
-static int8_t glyph(char c) {
-  if (c >= '0' && c <= '9') return c - '0';
-  if (c == '-') return 10;
-  if (c == '.') return 11;
-  if (c == ':') return 12;
-  return 13;
-}
 
 // tekst 2x (zajmuje 2 strony), col w pikselach, page 0..6
 void oledPrintBig(uint8_t col, uint8_t page, const char *s) {
@@ -110,18 +143,33 @@ void oledPrintBig(uint8_t col, uint8_t page, const char *s) {
     col += 12;
   }
 }
-void _show_oled(float value) {
-  char buf[8];
-  int v = (int)(value * 10.0f + 0.5f);   // np. 14.7 -> 147
-  if (v < 0) v = 0;
-  if (v > 999) v = 999;
+void _show_oled(float lambda) {
 
-  uint8_t n = 0;
-  if (v >= 100) buf[n++] = '0' + (v / 100);
-  buf[n++] = '0' + ((v / 10) % 10);
-  buf[n++] = '.';
-  buf[n++] = '0' + (v % 10);
-  buf[n] = 0;
+  static int lastV = -2;
 
-  oledPrintBig(10, 3, buf);
+  int v = (!(lambda >= 0.0f) || lambda > 9.99f) ? -1 : (int)(lambda * 100.0f + 0.5f);
+  if (v == lastV) return;
+  lastV = v;
+
+  char l1[10] = "AFR: --.-";
+  char l2[10] = "LAM: -.--";
+
+  if (v >= 0) {
+    int a = (int)(lambda * 147.0f + 0.5f);   // AFR * 10
+    if (a > 999) a = 999;
+    l1[5] = (a >= 100) ? ('0' + a / 100) : ' ';
+    l1[6] = '0' + (a / 10) % 10;
+    l1[7] = '.';
+    l1[8] = '0' + a % 10;
+
+    l2[5] = '0' + v / 100;
+    l2[6] = '.';
+    l2[7] = '0' + (v / 10) % 10;
+    l2[8] = '0' + v % 10;
+  }
+
+  oledPrintBig(10, 2, l1);   // wiersze 16-31
+  oledPrintBig(10, 5, l2);   // wiersze 40-55
+  
 }
+

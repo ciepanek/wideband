@@ -104,8 +104,8 @@ InitOLED();
         #endif
 
   
-void oledClear();
-   _show_oled(14.7);
+
+   _show_oled(GetSampler(0).GetLambda());
 
     }
 }

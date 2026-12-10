@@ -3,6 +3,5 @@
 #include <cstdint>
 
 void InitOLED();
-
-void oledPrintBig(uint8_t col, uint8_t page, const char *s);
-void _show_oled(float value);
+void oledClear();
+void _show_oled(float lambda);
