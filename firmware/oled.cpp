@@ -176,10 +176,10 @@ palSetPad(GPIOA, 4);
 
 oledClear();
 oledDrawBitmap(LOGO_COL, LOGO, LOGO_W);
-chThdSleepMilliseconds(2000);
+chThdSleepMilliseconds(1500);
 oledClear();
 drawInfoScreen();
-chThdSleepMilliseconds(2000);
+chThdSleepMilliseconds(1500);
 oledClear();
 
 }
