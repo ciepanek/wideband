@@ -56,10 +56,11 @@ static const uint8_t FONT[][5] = {
   {0x7F,0x49,0x49,0x49,0x41}, // E
   {0x7F,0x49,0x49,0x49,0x36}, // B
   {0x7F,0x04,0x08,0x10,0x7F}, // N
+  {0x1C,0x20,0x40,0x20,0x1C}, // v (39)
 };
 
 static int8_t glyph(char c) {
-   static const char GLYPHS[] = "0123456789-.: AFRLMabcdeilmnoprtwWIDEBN";
+   static const char GLYPHS[] = "0123456789-.: AFRLMabcdeilmnoprtwWIDEBNv";
   for (uint8_t i = 0; GLYPHS[i]; i++)
     if (GLYPHS[i] == c) return i;
   return 13;   // spacja
@@ -149,7 +150,8 @@ static void oledCenterSmall(uint8_t page, const char *s) {
 static void drawInfoScreen() {
   oledCenterBig(1, "WIDEBAND");        // wiersze 8-23
   oledCenterSmall(3, "controller");      // wiersze 24-39
-  oledCenterSmall(6, "www.madmod.pl v" FW_VER); // wiersze 48-55
+  oledCenterSmall(6, "www.madmod.pl"); // wiersze 48-55
+  oledPrintSmall(128 - 6 * strlen("v" FW_VER), 7, "v" FW_VER); 
 }
 
 void InitOLED() {
