@@ -8,7 +8,7 @@ using namespace wbo;
 
 #define OLED_ADDR 0x3C   // adres 7-bitowy, tak jak chce ChibiOS
 
-#define FW_VER "1.0"
+#define FW_VER "1.1"
 
 // I2C1 na PA9 (SCL) / PA10 (SDA), AF4
 // timing dla I2CCLK = 8 MHz (HSI), 100 kHz; dla 400 kHz użyj 0x00310309
