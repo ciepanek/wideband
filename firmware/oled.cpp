@@ -159,7 +159,7 @@ static void drawInfoScreen() {
   oledCenterBig(1, "WIDEBAND");        // wiersze 8-23
   oledCenterSmall(3, "CONTROLLER");      // wiersze 24-39
   oledCenterSmall(6, "WWW.MADMOD.PL"); // wiersze 48-55
-  oledPrintSmall(128 - 6 * strlen("v" FW_VER), 7, "V" FW_VER); 
+  oledPrintSmall(128 - 6 * strlen("LSU 4.9         V" FW_VER), 7, "LSU 4.9         V" FW_VER); 
 }
 
 void InitOLED() {
@@ -207,8 +207,8 @@ static void putLine(uint8_t page, const char *s) {
 
 static const char *statusText(Status s) {
   switch (s) {
-    case Status::Preheat:         return "PREHEAT";
-    case Status::Warmup:          return "WARMUP";
+    case Status::Preheat:         return "PREHEAT..";
+    case Status::Warmup:          return "WARMUP...";
     case Status::SensorDidntHeat: return "NO HEAT";
     case Status::SensorOverheat:  return "OVERHEAT";
     case Status::SensorUnderheat: return "UNDERHEAT";
